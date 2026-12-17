@@ -456,6 +456,12 @@ void init_routing(Rice::Module& m) {
         self.SetCumulVarPiecewiseLinearCost(index, *cost);
       })
     .define_method(
+      "cumul_var_piecewise_linear_cost",
+      [](RoutingDimension& self, int64_t index, int64_t cumul_val) {
+        const PiecewiseLinearFunction *cost = self.GetCumulVarPiecewiseLinearCost(index);
+        return cost ? cost->Value(cumul_val) : 0;
+      })
+    .define_method(
       "set_break_intervals_of_vehicle",
       [](RoutingDimension& self, std::vector<operations_research::IntervalVar*> breaks, int vehicle, std::vector<int64_t> node_visit_transits) {
         self.SetBreakIntervalsOfVehicle(breaks, vehicle, node_visit_transits);
